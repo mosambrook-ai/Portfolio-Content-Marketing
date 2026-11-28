@@ -1,4 +1,4 @@
-"""Generate two static, noindex preview pages from the private project source."""
+"""Generate the portfolio case study and its reader-facing prototype."""
 import json
 from html import escape
 
@@ -6,6 +6,8 @@ author = "https://www.hachette.co.uk/contributor/grace-curtis/"
 interview = "https://hodderscape.co.uk/blogs/exclusive-author-content/grace-curtis-on-writing-characters-and-creating-different-worlds"
 journalism = "https://www.eurogamer.net/someone-should-make-a-game-about-blackwater-dam"
 imprint = "https://hodderscape.co.uk/collections/author-grace-curtis"
+
+portrait_credit = "© Nicky Ebbage 2022"
 
 
 def page(title, desc, prefix, nav, content, script, metadata):
@@ -25,7 +27,7 @@ def page(title, desc, prefix, nav, content, script, metadata):
 """
 
 
-def hero(label, title, content, prefix=""):
+def hero(label, title, content, prefix):
     return f"""<header class="masthead"><div><p class="kicker">{label}</p>
 <h1>{title}</h1>{content}</div><img class="masthead-image" src="{prefix}moorland.webp" width="1536" height="1024" fetchpriority="high" decoding="async" alt="A stone wall crossing moorland at dusk beneath a blue and amber sky"></header>"""
 
@@ -35,7 +37,7 @@ def book_article(book, prefix):
     cover = book["cover"]
     return (f'<article class="book" id="{book["id"]}" data-reason="{escape(book["reason"])}">'
             f'<img class="book-cover" src="{prefix}covers/{book["id"]}.webp" width="{cover["width"]}" height="{cover["height"]}" loading="lazy" decoding="async" alt="UK hardback cover of {title} by Grace Curtis">'
-            f'<div><p class="kicker">{escape(book["genre"])}</p><h3>{title}</h3>'
+            f'<div><p class="kicker">{escape(book["genre"])}</p><h3 tabindex="-1">{title}</h3>'
             f'<p class="meta">UK hardback · Published {book["date"]}</p>'
             f'<p><strong>{escape(book["hook"])}</strong></p><p>{escape(book["copy"])}</p>'
             f'<p class="meta">{escape(book["themes"])}</p>'
@@ -52,26 +54,55 @@ def source(title, url, claims):
     return f'<li><a href="{url}">{title}</a> · 26 November 2026 · {claims}</li>'
 
 
+def research_asset(prefix, filename, description, width, height):
+    path = prefix + "research/" + filename
+    return (f'<figure class="research-asset"><a href="{path}">'
+            f'<img src="{path}" width="{width}" height="{height}" loading="lazy" decoding="async" alt="{escape(description)}"></a>'
+            f'<figcaption>{escape(description)} · <a href="{path}">View full size</a></figcaption></figure>')
+
+
+
 def render_grace_curtis(root, route, site):
     books = json.loads((root / "_data/grace-curtis-books.json").read_text(encoding="utf-8"))
     case_assets = "../../assets/grace-curtis/"
     profile_assets = "../" + case_assets
+    mood_order = (2, 1, 0, 3)
     choices = "".join(
         f'<button type="button" data-book="{book["id"]}" aria-pressed="false">'
-        f'<img src="{profile_assets}illustrations/{book["id"]}.webp" width="192" height="192" alt="">'
-        f'<span>{escape(book["mood"])}</span></button>'
-        for book in books
+        f'<img src="{profile_assets}illustrations/{book["illustration"]}.webp" width="480" height="480" alt="">'
+        f'{escape(book["mood"])}</button>'
+        for book in (books[index] for index in mood_order)
     )
-    profile = hero("Independent author discovery concept", "Grace Curtis",
-                   '<p class="lead">Worlds worth getting lost in.</p>'
-                   '<p>Grace Curtis is a science fiction and fantasy writer from Newcastle upon Tyne. Her novels move from a climate-ravaged Earth to a hotel travelling between worlds and into landscapes marked by ruined civilisations. She has written about video games and enjoys hiking and climbing.</p>'
-                   '<p><a class="action" href="#reading-guide">Find your first Grace Curtis book</a></p>', profile_assets)
-    profile += f"""
+    profile = f"""
+    <header class="masthead profile-hero">
+      <div><p class="kicker">Independent author discovery concept</p><h1>Grace Curtis</h1>
+      <p class="lead">Worlds worth getting lost in.</p>
+      <p>Grace Curtis is a science fiction and fantasy writer from Newcastle upon Tyne. Her novels take readers from a climate-ravaged Earth to a hotel travelling between worlds and into landscapes marked by ruined civilisations.</p>
+      <a class="action" href="#reading-guide">Find your first Grace Curtis book</a></div>
+      <figure class="author-portrait"><img src="{profile_assets}grace-curtis-portrait.webp" width="600" height="600" fetchpriority="high" alt="Grace Curtis seated with her chin resting on her hand">
+      <figcaption>{portrait_credit}</figcaption></figure>
+    </header>
     <section class="editorial" id="reading-guide"><h2>Where should I start?</h2>
-    <p>Choose the kind of reading experience you’re after, or browse all four books.</p>
-    <div class="moods" role="group" aria-label="Choose a reading mood" hidden>{choices}</div>
-    <p class="recommendation" role="status" aria-live="polite" hidden></p>
-    <div class="books">{''.join(book_article(book, profile_assets) for book in books)}</div></section>
+    <div class="mood-guide" hidden>
+      <div class="mood-panel">
+        <h3>What are you in the mood for?</h3>
+        <div class="moods" role="group" aria-label="Choose a reading mood">{choices}</div>
+        <a href="#books">Browse all four books</a>
+      </div>
+      <div class="mood-panel recommendation">
+        <p class="kicker">Your next read</p>
+        <p class="mood-prompt">Choose a mood to find your first Grace Curtis book.</p>
+        <img class="recommendation-art" src="{profile_assets}illustrations/compass.webp" width="480" height="480" alt="">
+        <div class="mood-result" hidden>
+          <h3 class="recommendation-title" tabindex="-1"></h3>
+          <p class="recommendation-copy"></p>
+          <a class="action recommendation-link" href="#books"></a>
+          <button class="mood-reset" type="button">Pick another mood</button>
+        </div>
+      </div>
+    </div>
+    <div class="book-gallery" id="books"><h2 tabindex="-1">All four books</h2>
+    <div class="books">{''.join(book_article(book, profile_assets) for book in books)}</div></div></section>
     <section class="editorial" id="beyond"><img class="about-illustration" src="{profile_assets}illustrations/compass-heather.webp" width="320" height="320" alt="" loading="lazy"><h2>The worlds beyond the page.</h2>
     <p>In a Hodderscape Q&amp;A, Curtis describes how imagining people encountering the remains of Roman Britain helped shape <cite>Idolfire</cite>. She also recalls pitching its journey as a shift from the exploratory feel of <cite>Breath of the Wild</cite> towards the atmosphere of <cite>Dark Souls</cite>. That account offers a way into her approach to invented places.</p>
     <p>Her games writing offers another point of entry. A Eurogamer piece about Blackwater Dam considers a real landscape as the setting for a game.</p>
@@ -103,15 +134,27 @@ def render_grace_curtis(root, route, site):
     direction = strategy_feature("design")
     evidence = strategy_feature("evidence")
 
-    previews = ""
-    desktop = root / "assets/grace-curtis/profile-desktop.jpg"
-    mobile = root / "assets/grace-curtis/profile-mobile.jpg"
-    if desktop.is_file() and mobile.is_file():
-        previews = (f'<div class="preview-pair"><figure><a href="{case_assets}profile-desktop.jpg">'
-                    f'<img src="{case_assets}profile-desktop.jpg" width="1440" height="1000" loading="lazy" alt="Desktop author introduction with editorial typography and a moorland scene"></a>'
-                    f'<figcaption>Desktop prototype</figcaption></figure><figure><a href="{case_assets}profile-mobile.jpg">'
-                    f'<img src="{case_assets}profile-mobile.jpg" width="390" height="844" loading="lazy" alt="Mobile reading guide and its recommendation controls"></a>'
-                    '<figcaption>Mobile prototype</figcaption></figure></div>')
+
+    direction += f"""
+    <p>I paired the generated golden-hour landscape with the supplied author portrait. I used AI-assisted gouache illustrations for the four reading moods. The compass and heather bring Curtis’s interest in walking into the guide’s map design.</p>
+    <details><summary>Creative direction mockups</summary>
+    {research_asset(case_assets, "hero-mockup.webp", f"Warmer hero mockup · Portrait {portrait_credit}", 1400, 788)}
+    {research_asset(case_assets, "selector-mockup.webp", "Mood selector design mockup showing the choices and an Idolfire recommendation", 1400, 717)}
+    </details>"""
+    screenshots = [
+        ("profile-desktop", f"Current desktop hero · Portrait {portrait_credit}", 1440, 650),
+        ("selector-before", "Previous desktop guide with text-only mood buttons", 1440, 620),
+        ("selector-start", "Current desktop guide with illustrated mood choices", 1440, 720),
+        ("selector-idolfire", "Current desktop guide after selecting Idolfire", 1440, 720),
+        ("profile-mobile", "Current mobile guide showing the Idolfire recommendation", 390, 844),
+    ]
+    previews = '<div class="project-screenshots">' + "".join(
+        f'<figure><a href="{case_assets}{name}.jpg">'
+        f'<img src="{case_assets}{name}.jpg" width="{width}" height="{height}" loading="lazy" alt="{escape(caption)}"></a>'
+        f'<figcaption>{escape(caption)}</figcaption></figure>'
+        for name, caption, width, height in screenshots
+        if (root / f"assets/grace-curtis/{name}.jpg").is_file()
+    ) + '</div>'
     slides = [
         ("Which Grace Curtis book should you read first?", "Choose by the kind of world you want to spend time in.", ""),
         *((b["title"], b["hook"],
@@ -128,11 +171,11 @@ def render_grace_curtis(root, route, site):
                 f'<meta property="og:image" content="{site}assets/grace-curtis/moorland.webp">')
     case = hero("Project 02 / Author marketing / Independent concept", "Worlds worth getting lost in.",
                 '<p class="lead">An author discovery experience for Grace Curtis.</p>'
-                '<p>An independent concept by Mollie Sambrook. An unofficial reader discovery prototype.</p>'
+                '<p>An independent concept by Mollie Sambrook covering audience research, editorial copywriting, visual identity and interactive book discovery.</p>'
                 '<a class="action" href="profile/">Open the reader-facing preview</a>', case_assets)
     case += '<section class="editorial" id="chapters"><h2>Case study</h2>'
     case += chapter(1, "finding-the-story", "Finding the story", f"""
-    <p>Grace Curtis writes across overlapping speculative genres. A reader may be drawn to her work before knowing whether to begin with a western, a cosy mystery, a pilgrimage or an archaeological fantasy.</p>
+    <p>I developed an author profile for Grace Curtis that helps new readers choose where to start with her four novels. I used public reader discussions and publisher material to write distinct hooks for each book, then turned those hooks into an illustrated mood selector.</p>
     <p><strong>Objective</strong> · Help new readers choose a first book and reach its UK publisher page with confidence.</p>
     <p><strong>Audience</strong> · New and genre-adjacent readers encountering Curtis through bookselling, editorial or social discovery.</p>
     <p><strong>Role and scope</strong> · Independent research, positioning, copy, creative direction and a static web prototype. The profile and reading guide are built for review. Interviews, audience validation, analytics and campaign distribution are planned.</p>{mind_map}""")
@@ -154,8 +197,9 @@ def render_grace_curtis(root, route, site):
     <li><strong>Genre-led</strong> · Queer science fiction books, sapphic fantasy books, cosy science fiction and character-driven science fiction. Test fit before building discovery content.</li></ul>
     <p>These are proposed queries the reading guide can answer. Search demand, prioritisation and guide performance remain hypotheses until search or analytics data is available. For a future Semrush import, retain query, market, date, intent, volume, difficulty, source and proposed destination.</p></details>""")
     case += chapter(4, "creating-the-experience", "Creating the experience", f"""
-    <p>Start with the kind of story the reader wants. Each mood points to a title with a brief reason, while the full bibliography stays available for comparison. A direct publisher link is the next step when a reader is ready.</p>
+    <p>I replaced the original text-only mood buttons with four illustrated choices: a campfire for <cite>Idolfire</cite>, a coupe glass for <cite>Floating Hotel</cite>, a trail marker for <cite>Frontier</cite> and a stone arch for <cite>Heaven’s Graveyard</cite>. Each choice opens a recommendation with a short reason to start there. “Browse all four books” goes straight to the gallery.</p>
     {direction}
+    <h3>How I’d test it</h3><p>I’d ask a new reader on a phone to find a book they’d like to read and explain what helped them choose.</p>
     <a class="action" href="profile/">Try the reader-facing profile</a>{previews}""")
     case += chapter(5, "beyond-the-profile", "Beyond the profile", f"""
     <div class="features"><details id="seo-plan"><summary>Search-led discovery</summary>

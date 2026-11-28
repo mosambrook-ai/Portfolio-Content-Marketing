@@ -1,20 +1,55 @@
-const choices = document.querySelector(".moods");
-const output = document.querySelector(".recommendation");
-const books = [...document.querySelectorAll(".book")];
-if (choices && output) {
-  choices.hidden = false;
-  choices.addEventListener("click", event => {
-    const button = event.target.closest("button[data-book]");
-    if (!button) return;
-    const book = books.find(item => item.id === button.dataset.book);
-    for (const choice of choices.querySelectorAll("button")) {
-      choice.setAttribute("aria-pressed", String(choice === button));
+const guide = document.querySelector(".mood-guide");
+
+if (guide) {
+  const choices = [...guide.querySelectorAll("[data-book]")];
+  const art = guide.querySelector(".recommendation-art");
+  const compass = art.getAttribute("src");
+  const prompt = guide.querySelector(".mood-prompt");
+  const result = guide.querySelector(".mood-result");
+  const title = guide.querySelector(".recommendation-title");
+  const copy = guide.querySelector(".recommendation-copy");
+  const link = guide.querySelector(".recommendation-link");
+  let selected;
+
+  guide.hidden = false;
+
+  function highlight(choice) {
+    for (const button of choices) {
+      button.setAttribute("aria-pressed", String(button === choice));
     }
-    for (const item of books) item.toggleAttribute("data-selected", item === book);
-    const link = document.createElement("a");
-    link.href = "#" + book.id;
-    link.textContent = book.querySelector("h3").textContent;
-    output.replaceChildren("Start with ", link, ". " + book.dataset.reason);
-    output.hidden = false;
+    document.querySelector(".book[data-selected]")?.removeAttribute("data-selected");
+    selected = choice;
+  }
+
+  for (const button of choices) {
+    button.addEventListener("click", () => {
+      const book = document.getElementById(button.dataset.book);
+      highlight(button);
+      book.setAttribute("data-selected", "");
+      title.textContent = book.querySelector("h3").textContent;
+      copy.textContent = book.dataset.reason;
+      link.href = "#" + book.id;
+      link.textContent = "Explore " + title.textContent;
+      art.src = button.querySelector("img").src;
+      prompt.hidden = true;
+      result.hidden = false;
+      title.focus();
+    });
+  }
+
+  guide.querySelector(".mood-reset").addEventListener("click", () => {
+    selected.focus();
+    highlight(null);
+    result.hidden = true;
+    prompt.hidden = false;
+    art.src = compass;
   });
+
+  for (const anchor of guide.querySelectorAll("a")) {
+    anchor.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const target = document.getElementById(anchor.hash.slice(1));
+      requestAnimationFrame(() => target.querySelector("h2, h3").focus({preventScroll: true}));
+    });
+  }
 }
