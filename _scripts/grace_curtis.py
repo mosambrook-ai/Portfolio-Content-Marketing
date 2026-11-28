@@ -56,7 +56,12 @@ def render_grace_curtis(root, route, site):
     books = json.loads((root / "_data/grace-curtis-books.json").read_text(encoding="utf-8"))
     case_assets = "../../assets/grace-curtis/"
     profile_assets = "../" + case_assets
-    choices = "".join(f'<button type="button" data-book="{b["id"]}" aria-pressed="false">{escape(b["mood"])}</button>' for b in books)
+    choices = "".join(
+        f'<button type="button" data-book="{book["id"]}" aria-pressed="false">'
+        f'<img src="{profile_assets}illustrations/{book["id"]}.webp" width="192" height="192" alt="">'
+        f'<span>{escape(book["mood"])}</span></button>'
+        for book in books
+    )
     profile = hero("Independent author discovery concept", "Grace Curtis",
                    '<p class="lead">Worlds worth getting lost in.</p>'
                    '<p>Grace Curtis is a science fiction and fantasy writer from Newcastle upon Tyne. Her novels move from a climate-ravaged Earth to a hotel travelling between worlds and into landscapes marked by ruined civilisations. She has written about video games and enjoys hiking and climbing.</p>'
@@ -67,7 +72,7 @@ def render_grace_curtis(root, route, site):
     <div class="moods" role="group" aria-label="Choose a reading mood" hidden>{choices}</div>
     <p class="recommendation" role="status" aria-live="polite" hidden></p>
     <div class="books">{''.join(book_article(book, profile_assets) for book in books)}</div></section>
-    <section class="editorial" id="beyond"><h2>The worlds beyond the page.</h2>
+    <section class="editorial" id="beyond"><img class="about-illustration" src="{profile_assets}illustrations/compass-heather.webp" width="320" height="320" alt="" loading="lazy"><h2>The worlds beyond the page.</h2>
     <p>In a Hodderscape Q&amp;A, Curtis describes how imagining people encountering the remains of Roman Britain helped shape <cite>Idolfire</cite>. She also recalls pitching its journey as a shift from the exploratory feel of <cite>Breath of the Wild</cite> towards the atmosphere of <cite>Dark Souls</cite>. That account offers a way into her approach to invented places.</p>
     <p>Her games writing offers another point of entry. A Eurogamer piece about Blackwater Dam considers a real landscape as the setting for a game.</p>
     <ul><li><a href="{interview}">Read the Hodderscape Q&amp;A</a></li>
@@ -147,7 +152,7 @@ def render_grace_curtis(root, route, site):
     <li><strong>Title-led</strong> · Frontier, Floating Hotel, Idolfire and Heaven’s Graveyard, qualified with the author’s name where needed. Lead to title sections and verified publisher links.</li>
     <li><strong>Choice-led</strong> · Which Grace Curtis book to read first. Lead to the mood guide.</li>
     <li><strong>Genre-led</strong> · Queer science fiction books, sapphic fantasy books, cosy science fiction and character-driven science fiction. Test fit before building discovery content.</li></ul>
-    <p>Priority and search volumes await verification. For a future Semrush import, retain query, market, date, intent, volume, difficulty, source and proposed destination.</p></details>""")
+    <p>These are proposed queries the reading guide can answer. Search demand, prioritisation and guide performance remain hypotheses until search or analytics data is available. For a future Semrush import, retain query, market, date, intent, volume, difficulty, source and proposed destination.</p></details>""")
     case += chapter(4, "creating-the-experience", "Creating the experience", f"""
     <p>Start with the kind of story the reader wants. Each mood points to a title with a brief reason, while the full bibliography stays available for comparison. A direct publisher link is the next step when a reader is ready.</p>
     {direction}

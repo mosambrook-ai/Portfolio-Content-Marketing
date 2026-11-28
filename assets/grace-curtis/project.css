@@ -23,6 +23,10 @@ h3{font-size:clamp(1.4rem,3vw,2rem)}
 .editorial{border-top:1px solid var(--rule);padding:clamp(1.65rem,4vw,3rem) 0}
 .moods{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.3rem 0}
 .moods[hidden]{display:none}
+.moods button{display:inline-flex;align-items:center;gap:.45rem}
+.moods button img{width:2rem;height:2rem;object-fit:contain;flex:none}
+.about-illustration{float:right;width:clamp(4.5rem,14vw,8rem);height:auto;margin:0 0 .65rem .8rem}
+#beyond{display:flow-root}
 .moods button{border:1px solid var(--moonlight);color:var(--moonlight);background:transparent;padding:.66rem .9rem;font:600 .94rem var(--sans);cursor:pointer}
 .moods button[aria-pressed=true]{background:var(--brass);color:var(--midnight)}
 .recommendation{background:var(--twilight);padding:.8rem 1rem;border-inline-start:3px solid var(--lavender)}
@@ -91,7 +95,9 @@ li+li{margin-top:.3rem}
   .persona-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
   .persona-choices button{display:grid;align-content:start;gap:.45rem;padding:.4rem .4rem .6rem;line-height:1.25}
   .persona-art{display:grid;place-items:center;aspect-ratio:4/2;overflow:hidden;background:var(--midnight);border-bottom:1px solid var(--accent);color:var(--accent);font:400 clamp(.95rem,2.1vw,1.6rem) Fraunces,Georgia,serif;text-align:center;padding:.2rem}
-  .persona-art img{width:100%;height:100%;object-fit:cover}
+  .persona-art:has(img){display:flex;align-items:center;justify-content:center;gap:.2rem}
+  .persona-art img{width:clamp(2.2rem,8vw,4.2rem);height:auto;object-fit:contain}
+  .persona-art img:first-child:nth-last-child(2),.persona-art img:nth-child(2){width:clamp(1.75rem,6.5vw,3.45rem)}
   .classification{font-size:.85rem;margin-bottom:.25rem}
   .persona-facts,.design-grid,.gallery{display:grid;gap:1rem}
   .evidence{border:1px solid var(--line);align-self:start}
