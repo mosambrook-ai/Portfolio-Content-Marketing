@@ -178,7 +178,7 @@ def render_grace_curtis(root, route, site):
     <p>I developed an author profile for Grace Curtis that helps new readers choose where to start with her four novels. I used public reader discussions and publisher material to write distinct hooks for each book, then turned those hooks into an illustrated mood selector.</p>
     <p><strong>Objective</strong> · Help new readers choose a first book and reach its UK publisher page with confidence.</p>
     <p><strong>Audience</strong> · New and genre-adjacent readers encountering Curtis through bookselling, editorial or social discovery.</p>
-    <p><strong>Role and scope</strong> · Independent research, positioning, copy, creative direction and a static web prototype. The profile and reading guide are built for review. Interviews, audience validation, analytics and campaign distribution are planned.</p>{mind_map}""")
+    <p><strong>Role and scope</strong> · Independent research, positioning, copy, creative direction and a static web prototype. I built the profile and reading guide for review. Grace replied to my interview questions, and I prepared the Q&amp;A for the author site. Audience validation, analytics and campaign distribution are planned.</p>{mind_map}""")
     case += chapter(2, "understanding-the-author", "Understanding the author", f"""
     <h3>Intimate stories in expansive worlds.</h3>
     <p>My proposed positioning connects speculative places with human relationships. The books offer different kinds of travel and discovery, with romance, found family or memory giving readers a reason to care about where the journey leads.</p>
@@ -199,6 +199,12 @@ def render_grace_curtis(root, route, site):
     case += chapter(4, "creating-the-experience", "Creating the experience", f"""
     <p>I replaced the original text-only mood buttons with four illustrated choices: a campfire for <cite>Idolfire</cite>, a coupe glass for <cite>Floating Hotel</cite>, a trail marker for <cite>Frontier</cite> and a stone arch for <cite>Heaven’s Graveyard</cite>. Each choice opens a recommendation with a short reason to start there. “Browse all four books” goes straight to the gallery.</p>
     {direction}
+    <section aria-labelledby="in-conversation-with-grace-curtis">
+    <h3 id="in-conversation-with-grace-curtis">In conversation with Grace Curtis</h3>
+    <p><cite>A world worth walking through</cite> is the Q&amp;A I prepared for the author site from my original interview with Grace.</p>
+    <p>I wanted readers to meet the person behind the books, so I asked Grace three questions that invited specific stories. She said that on a favourite walk in the Cheviots, she’d take me to what she described as the site of a centuries-old murder and then show me a waterfall. Asked about a queer moment that would never make the blurb, she told me about a character shelling peas in <cite>Heaven’s Graveyard</cite>. In her third answer, she shared a research rabbit hole about the Spartans.</p>
+    <p>I opened the Q&amp;A with the Cheviots answer because it gives the site’s moorland imagery a personal connection to Grace. I chose her broad bean line as the pull quote because it captures her humour while giving queer SFF readers a glimpse of the book beyond its premise. I lightly copy-edited the answers for typos and punctuation and kept her phrasing and emphasis.</p>
+    </section>
     <h3>How I’d test it</h3><p>I’d ask a new reader on a phone to find a book they’d like to read and explain what helped them choose.</p>
     <a class="action" href="profile/">Try the reader-facing profile</a>{previews}""")
     case += chapter(5, "beyond-the-profile", "Beyond the profile", f"""
