@@ -2,6 +2,8 @@
 import json
 from html import escape
 
+from grace_curtis_search import render_search_discovery
+
 author = "https://www.hachette.co.uk/contributor/grace-curtis/"
 interview = "https://hodderscape.co.uk/blogs/exclusive-author-content/grace-curtis-on-writing-characters-and-creating-different-worlds"
 journalism = "https://www.eurogamer.net/someone-should-make-a-game-about-blackwater-dam"
@@ -131,9 +133,16 @@ def render_grace_curtis(root, route, site):
 
     def strategy_feature(name):
         fragment = root / "_content/cases/grace-curtis" / f"{name}.html"
-        return fragment.read_text(encoding="utf-8").replace("{{CASE_ASSETS}}", case_assets)
+        return (fragment.read_text(encoding="utf-8")
+                .replace("{{CASE_ASSETS}}", case_assets)
+                .replace("{{LIVE_PROFILE}}", live_profile))
 
     mind_map = strategy_feature("mind-map")
+    journey = strategy_feature("reader-journey")
+    editorial_approach = strategy_feature("editorial-approach")
+    measurement = strategy_feature("measurement")
+    search_discovery = render_search_discovery(root, live_profile)
+    search_audit = strategy_feature("search-audit")
     readers = strategy_feature("personas")
     comparable_sites = strategy_feature("comparable-author-sites")
     direction = strategy_feature("design")
@@ -185,22 +194,18 @@ def render_grace_curtis(root, route, site):
     case += '<ul class="case-jump-links"><li><a href="#creating-the-experience">Live experience and development</a></li><li><a href="#in-conversation-with-grace-curtis">Original interview</a></li><li><a href="#project-status">Project status</a></li></ul>'
     case += chapter(1, "finding-the-story", "Finding the story", f"""
     <p>I developed an author profile for Grace Curtis that helps new readers choose where to start with her four novels. I used public reader discussions and publisher material to write distinct hooks for each book, then turned those hooks into an illustrated mood selector.</p>
-    <p><strong>Objective</strong> · Help new readers choose a first book and reach its UK publisher page with confidence.</p>
     <p><strong>Audience</strong> · New and genre-adjacent readers encountering Curtis through bookselling, editorial or social discovery.</p>
-    <p><strong>Role and scope</strong> · Independent research, positioning, copy, creative direction and site implementation. The <a href="#creating-the-experience">live experience</a> includes the reading guide and my original interview with Grace. See <a href="#project-status">project status</a> for research and promotion still to do.</p>{mind_map}""")
+    <p><strong>Role and scope</strong> · Independent research, positioning, copy, creative direction and site implementation. The <a href="#creating-the-experience">live experience</a> includes the reading guide and my original interview with Grace. See <a href="#project-status">project status</a> for research and promotion still to do.</p>
+    {journey}
+    <details><summary>Original strategy mind map</summary>{mind_map}</details>""")
     case += chapter(2, "understanding-the-author", "Understanding the author", f"""
-    <h3>Intimate stories in expansive worlds.</h3>
-    <p>My proposed positioning connects speculative places with human relationships. The books offer different kinds of travel and discovery, with romance, found family or memory giving readers a reason to care about where the journey leads.</p>
-    <ul><li><strong>Literary identity and genre</strong> · The publisher describes Curtis as a writer from Newcastle upon Tyne. Her work spans queer science fiction and sapphic fantasy.</li>
-    <li><strong>Influences</strong> · Curtis connects <cite>Idolfire</cite> with post-Roman Britain and open-world games in her <a href="{interview}">Hodderscape Q&amp;A</a>. My <a href="#in-conversation-with-grace-curtis">original interview</a> is a separate source.</li>
-    <li><strong>Recurring themes</strong> · A preliminary editorial reading identifies exploration, relationships and the histories places carry.</li>
-    <li><strong>Journalism and interests</strong> · Games writing, hiking and climbing provide subjects for further editorial exploration.</li>
-    <li><strong>Tone</strong> · The proposed editorial voice is observant, warm and specific, with room for mystery.</li></ul>
+    {editorial_approach}
     <details id="research-sources"><summary>Research source register</summary><ul class="sources">{''.join(sources)}</ul></details>""")
     case += chapter(3, "finding-the-readers", "Finding the readers", f"""
     {readers}
-    <p>For the proposed search queries and how I would evaluate them, see <a href="#search-intent">Search intent and indexing</a>.</p>
-    {comparable_sites}""")
+    {comparable_sites}
+    {search_discovery}
+    <p><a href="#seo-plan">Technical SEO audit and indexing checks</a></p>""")
     case += chapter(4, "creating-the-experience", "Creating the experience", f"""
     <h3 id="live-author-experience">The live author experience</h3>
     <p>I gave readers two clear routes into Grace’s catalogue, an illustrated recommendation and a direct path to all four novels.</p>
@@ -254,16 +259,9 @@ def render_grace_curtis(root, route, site):
     <dt>Proposed promotion</dt><dd>The existing social carousel remains a concept. Distribution and campaign results are unverified.</dd>
     <dt>Planned validation</dt><dd>Mobile usability, referral performance and search visibility are still to be measured.</dd></dl>
     </section>
-    <div class="features"><details id="search-intent"><summary>Search intent and indexing</summary>
-    <p id="seo-plan">The live author site has a descriptive title, meta description and social share image. It has no robots noindex directive and no canonical tag. The portfolio case study has a self-referencing canonical and no noindex directive. The archived portfolio profile declares <code>noindex,follow</code>. These are metadata observations. Indexing and search performance have yet to be verified.</p>
-    <ul><li><strong>Author discovery</strong> · “Grace Curtis” and “Grace Curtis books” map to the introduction and catalogue.</li>
-    <li><strong>Title-led</strong> · Individual book titles, qualified with the author’s name where useful, map to the book cards and publisher links.</li>
-    <li><strong>Choice-led</strong> · “Which Grace Curtis book to read first” maps to the mood selector.</li>
-    <li><strong>Genre-led</strong> · Queer science fiction, sapphic fantasy and cosy science fiction remain hypotheses to validate before developing discovery content.</li></ul></details>
+    <div class="features">{search_audit}
     <details id="carousel"><summary>Social carousel storyboard</summary><p>Six designed concept slides for a potential author-discovery campaign.</p><div class="slides">{storyboard}</div></details>
-    <details id="measurement"><summary>Measurement and usability plan</summary>
-    <ul><li><strong>Profile visits and referrals</strong> · Compare entrances and tagged referrals by source.</li><li><strong>Guide interaction</strong> · Record mood selections, individual book selections and outbound publisher link clicks. Treat those clicks as intent signals.</li><li><strong>Mobile usability</strong> · Ask readers to pick a book, explain how two options differ and find publisher information using the guide. Record completion, first click, hesitation and qualitative notes.</li><li><strong>Carousel engagement</strong> · Compare saves, shares and profile referrals if the campaign is published.</li><li><strong>Organic visibility</strong> · Track impressions and relevant queries only if indexing is approved.</li></ul>
-    <p>Record version, date, source, device, task or event, denominator and result for future findings. Use observation first, then test copy or ordering changes.</p></details></div>""")
+    {measurement}</div>""")
     case += '</section>' + evidence
     case_html = page(
         "Worlds worth getting lost in. | Grace Curtis · The Art of Being Noticed",

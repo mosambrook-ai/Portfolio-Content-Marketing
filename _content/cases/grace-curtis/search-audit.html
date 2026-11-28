@@ -1,0 +1,26 @@
+<details id="seo-plan" class="search-discovery">
+  <summary>Standalone author site · Technical SEO audit</summary>
+  <p>Checked 28 November 2026 against the <a href="{{LIVE_PROFILE}}">live author profile</a>. The served HTML and selector script were matched to the files used for desktop and phone browser checks. These checks describe SEO readiness. Search Console indexing, rankings and traffic were not verified.</p>
+  <h4 id="technical-audit">Technical findings</h4>
+  <div class="search-table-scroll" role="region" aria-labelledby="technical-audit" tabindex="0">
+    <table class="search-table technical-table">
+      <thead><tr><th scope="col">Area</th><th scope="col">Current implementation</th><th scope="col">Finding</th><th scope="col">Recommended action</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Page title</th><td>Grace Curtis | Science Fiction and Fantasy Author</td><td>Identifies the author and genres.</td><td>Retain the descriptive title.</td><td>Verified</td></tr>
+        <tr><th scope="row">Meta description</th><td>Names the genres, four-book guide and two titles.</td><td>Present in the served HTML.</td><td>Retain and review against search snippet evidence if available.</td><td>Verified</td></tr>
+        <tr><th scope="row">Heading hierarchy</th><td>One H1, section-level H2s and H3s for individual books and questions.</td><td>Content has a meaningful outline. The selector swaps its visible heading.</td><td>Keep the heading structure when revising the guide.</td><td>Verified</td></tr>
+        <tr><th scope="row">Image alt text</th><td>Portrait alt names Grace. Decorative art and book covers use empty alt, with titles adjacent to the covers.</td><td>Text already identifies each book. Jacket visuals are omitted from the accessible description.</td><td>Add meaningful jacket descriptions if their visual details become editorial content.</td><td>Verified</td></tr>
+        <tr><th scope="row">Open Graph and large-image card</th><td>Title, description, URL, image and alt fields use the standalone profile and repository asset paths.</td><td>Metadata present. Social platforms’ rendered cards were not tested.</td><td>Check platform rendering before promotion.</td><td>Metadata verified</td></tr>
+        <tr><th scope="row">Social image</th><td>Dedicated 1200 × 630 moorland JPEG with descriptive alt metadata.</td><td>The live image returned HTTP 200.</td><td>Keep the asset and its metadata aligned after visual updates.</td><td>Verified</td></tr>
+        <tr><th scope="row">Mobile layout</th><td>Responsive hero, stacked reading guide and narrow-width gallery.</td><td>Browser checks down to 320 px found no horizontal overflow.</td><td>Keep testing with real readers and devices.</td><td>Rendered at sampled widths</td></tr>
+        <tr><th scope="row">Internal anchors</th><td>Navigation links to the guide, gallery, bio and interview. Recommendations link to title anchors.</td><td>Sampled anchor targets worked in rendered checks.</td><td>Retest after template changes.</td><td>Verified</td></tr>
+        <tr><th scope="row">Publisher links</th><td>Four Hachette UK book pages, with title-specific accessible names.</td><td>All four returned HTTP 200 with the intended title.</td><td>Recheck if editions or URLs change.</td><td>Verified</td></tr>
+        <tr><th scope="row">Canonical URL</th><td>No canonical link in the served HTML. Open Graph names the standalone URL.</td><td>The page supplies a sharing URL. Canonical selection has not been verified.</td><td>Consider a self-referencing canonical if public search visibility is approved.</td><td>Verified source</td></tr>
+        <tr><th scope="row">Robots directives</th><td>No robots meta directive or X-Robots-Tag on the standalone page. The origin robots.txt returned 404.</td><td>No explicit noindex was observed on this response. The portfolio archive separately uses noindex,follow.</td><td>Confirm author permission and desired indexing policy before changing directives.</td><td>Verified response</td></tr>
+        <tr><th scope="row">Indexing configuration</th><td>Standalone HTML returns HTTP 200. The repository-path sitemap.xml returned 404.</td><td>Crawl response is available. Actual indexing and Google-selected canonical remain unverified.</td><td>Once approved, use Search Console URL Inspection and consider a sitemap if the site expands.</td><td>Indexing unverified</td></tr>
+        <tr><th scope="row">Structured data</th><td>No JSON-LD observed on the live page.</td><td>Entity and book markup could describe visible content. Rich-result eligibility has not been assessed.</td><td>Consider a minimal Person and Book model only for verified facts, then validate the markup.</td><td>Suitability assessment</td></tr>
+        <tr><th scope="row">Performance and image optimisation</th><td>Responsive WebP hero (approximately 108–242 KiB), prioritised loading, and lazy-loaded gallery artwork.</td><td>Asset delivery inspected. Field Core Web Vitals and Lighthouse scores were not measured.</td><td>Measure real performance before prioritising further image or font changes.</td><td>Assets verified · timing unverified</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>

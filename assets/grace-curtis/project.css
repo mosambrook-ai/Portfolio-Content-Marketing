@@ -217,3 +217,67 @@ li+li{margin-top:.3rem}
 @media(max-width:42rem){
   .live-hero-screenshots,.guide-screenshots{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Reader journey and editorial strategy */
+.objective-list{columns:2;column-gap:2rem;max-width:49rem;padding-inline-start:1.2rem}
+.objective-list li{break-inside:avoid;margin-bottom:.4rem}
+.reader-journey{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2rem;list-style:none;padding:0;margin:1.25rem 0 1.7rem}
+.reader-journey li:not(:last-child)::before{content:"";position:absolute;inset:.9rem -2.1rem auto .9rem;border-top:1px dashed var(--brass)}
+.reader-journey li{position:relative;display:flex;flex-direction:column;min-width:0;margin:0}
+.journey-waypoint{position:relative;display:grid;place-items:center;width:1.85rem;height:1.85rem;border:1px solid var(--brass);border-radius:50%;background:var(--midnight);color:var(--brass);font-size:.73rem}
+.reader-journey h4{margin:.55rem 0 .25rem;font-size:1.05rem}
+.reader-journey p{margin:0 0 .5rem;font-size:.91rem}
+.reader-journey .journey-kpi{color:var(--lavender);margin-top:auto}
+.strategy-definitions,.copy-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.5rem;margin:.85rem 0 1.35rem}
+.strategy-definitions>div,.copy-examples>article{min-width:0;border-top:1px solid var(--rule);padding-top:.65rem}
+.strategy-definitions dt{font-weight:700;color:var(--brass)}
+.strategy-definitions dd{margin:.25rem 0 0}
+.strategy-disclosure{margin:.75rem 0}
+.copy-examples h4{margin:0 0 .45rem}
+.copy-examples blockquote{margin:0;padding:.05rem 0 .05rem .75rem;border-inline-start:1px solid var(--brass);font:500 1rem/1.45 var(--serif)}
+.copy-examples blockquote p{margin:.25rem 0}
+.decision-register th:first-child{width:29%}
+.decision-register td{overflow-wrap:anywhere}
+@media(max-width:59rem){
+  .reader-journey{grid-template-columns:minmax(0,1fr);gap:.85rem}
+  .reader-journey li:not(:last-child)::before{inset:1rem auto -1.85rem .9rem;border-top:0;border-left:1px dashed var(--brass)}
+  .reader-journey li{padding-inline-start:2.7rem}
+  .journey-waypoint{position:absolute;inset:.1rem auto auto 0}
+  .reader-journey h4{margin:0 0 .25rem}
+}
+@media(max-width:42rem){
+  .objective-list{columns:1}
+  .strategy-definitions,.copy-examples{grid-template-columns:minmax(0,1fr)}
+  .decision-register table{font-size:.82rem}
+  .decision-register :is(th,td){padding:.4rem}
+}
+
+/* Grace Curtis search research and audit */
+.search-discovery{margin-block:1.6rem}
+.search-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:1rem 0 1.5rem;max-width:54rem}
+.search-metrics div{display:flex;flex-direction:column-reverse;gap:.3rem;padding:.7rem .85rem;border-top:1px solid var(--brass);background:var(--twilight)}
+.search-metrics dt{font-size:.83rem;color:var(--lavender)}
+.search-metrics dd{margin:0;font:500 clamp(1.7rem,3vw,2.5rem)/1 var(--serif)}
+.search-chart{max-width:49rem;margin:1.25rem 0 1.7rem}
+.search-chart figcaption{font:500 1.15rem/1.3 var(--serif);color:var(--moonlight)}
+.search-legend{display:flex;flex-wrap:wrap;gap:.25rem .9rem;font-size:.8rem;color:var(--lavender)}
+.search-specific{--search-accent:var(--lavender)}
+.search-genre{--search-accent:var(--brass)}
+.search-legend span::before{display:inline-block;content:"";width:.65rem;height:.35rem;margin-right:.35rem;background:var(--search-accent)}
+.search-chart ul{padding:0;list-style:none}
+.search-chart li{display:grid;grid-template-columns:minmax(8rem,12rem) minmax(0,1fr) 3.25rem;align-items:center;gap:.6rem;font-size:.88rem}
+.search-chart li strong{text-align:right;font-variant-numeric:tabular-nums}
+.search-bar{display:block;height:.42rem;background:var(--twilight)}
+.search-bar span{display:block;width:var(--search-width);height:100%;background:var(--search-accent)}
+.search-discovery h5{font-size:1rem;margin:.15rem 0 .4rem}
+.search-table-scroll{max-width:100%;overflow-x:auto}
+.search-table{width:100%;min-width:34rem;border-collapse:collapse;font-size:.88rem;text-align:left}
+.search-table th,.search-table td{vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--rule)}
+.search-table thead{background:var(--twilight);color:var(--brass)}
+.search-table tbody th{font-weight:600}
+.technical-table{min-width:52rem}
+.search-key{color:var(--lavender);font-size:.8rem}
+@media(max-width:42rem){
+  .search-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .search-chart li{grid-template-columns:minmax(6.8rem,9rem) minmax(0,1fr) 2.85rem;gap:.35rem;font-size:.8rem}
+}

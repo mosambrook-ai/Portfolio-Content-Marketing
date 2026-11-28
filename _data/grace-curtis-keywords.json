@@ -1,0 +1,282 @@
+{
+  "market": "UK",
+  "research_notes": {
+    "Gaming crossover": "fantasy books for gamers: no results reported by user; no metrics assigned.",
+    "Scope": "UK broad match; selected screenshot rows only; filters varied.",
+    "Limitations": "Volume estimates are not unique readers or traffic forecasts. Author name may be ambiguous.",
+    "Source": "https://www.semrush.com/ — user screenshots, 28 Nov 2026.",
+    "Intent key": "I informational; T transactional; C commercial; N navigational."
+  },
+  "keywords": [
+    {
+      "Keyword": "grace curtis",
+      "Cluster": "Author discovery",
+      "Monthly volume": 1300,
+      "KD %": 0.16,
+      "Intent": "I",
+      "Proposed destination": "Author introduction and bibliography",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "grace curtis books",
+      "Cluster": "Author discovery",
+      "Monthly volume": 40,
+      "KD %": 0.19,
+      "Intent": "I",
+      "Proposed destination": "Author introduction and bibliography",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "grace curtis author",
+      "Cluster": "Author discovery",
+      "Monthly volume": 20,
+      "KD %": 0.08,
+      "Intent": "I/T",
+      "Proposed destination": "Author introduction and bibliography",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "grace curtis frontier",
+      "Cluster": "Frontier",
+      "Monthly volume": 50,
+      "KD %": 0.08,
+      "Intent": "I/T",
+      "Proposed destination": "Frontier feature",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "frontier by grace curtis",
+      "Cluster": "Frontier",
+      "Monthly volume": 20,
+      "KD %": 0.08,
+      "Intent": "I/T",
+      "Proposed destination": "Frontier feature",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "frontier grace curtis",
+      "Cluster": "Frontier",
+      "Monthly volume": 20,
+      "KD %": 0.1,
+      "Intent": "N",
+      "Proposed destination": "Frontier feature",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "floating hotel by grace curtis",
+      "Cluster": "Floating Hotel",
+      "Monthly volume": 30,
+      "KD %": 0.16,
+      "Intent": "I/T",
+      "Proposed destination": "Floating Hotel feature",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "floating hotel grace curtis",
+      "Cluster": "Floating Hotel",
+      "Monthly volume": 20,
+      "KD %": 0.16,
+      "Intent": "I/T",
+      "Proposed destination": "Floating Hotel feature",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "grace curtis floating hotel",
+      "Cluster": "Floating Hotel",
+      "Monthly volume": 20,
+      "KD %": 0.16,
+      "Intent": "I/T",
+      "Proposed destination": "Floating Hotel feature",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "idolfire",
+      "Cluster": "Idolfire",
+      "Monthly volume": 40,
+      "KD %": 0.12,
+      "Intent": "I/T",
+      "Proposed destination": "Idolfire feature",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "idolfire book",
+      "Cluster": "Idolfire",
+      "Monthly volume": 30,
+      "KD %": 0.11,
+      "Intent": "I/T",
+      "Proposed destination": "Idolfire feature",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "idolfire grace curtis",
+      "Cluster": "Idolfire",
+      "Monthly volume": 20,
+      "KD %": 0.09,
+      "Intent": "I/T",
+      "Proposed destination": "Idolfire feature",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "heaven's graveyard",
+      "Cluster": "Heaven's Graveyard",
+      "Monthly volume": 40,
+      "KD %": 0.23,
+      "Intent": "I/T",
+      "Proposed destination": "Heaven's Graveyard feature",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "heaven's graveyard grace curtis",
+      "Cluster": "Heaven's Graveyard",
+      "Monthly volume": 20,
+      "KD %": 0.13,
+      "Intent": "C",
+      "Proposed destination": "Heaven's Graveyard feature",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "grace curtis heaven's graveyard",
+      "Cluster": "Heaven's Graveyard",
+      "Monthly volume": 0,
+      "KD %": 0.14,
+      "Intent": "I/T",
+      "Proposed destination": "Heaven's Graveyard feature",
+      "Decision": "Research only",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "sapphic fantasy books",
+      "Cluster": "Sapphic fantasy",
+      "Monthly volume": 140,
+      "KD %": 0.14,
+      "Intent": "I",
+      "Proposed destination": "Idolfire / reading guide",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "best sapphic fantasy books",
+      "Cluster": "Sapphic fantasy",
+      "Monthly volume": 20,
+      "KD %": 0.22,
+      "Intent": "C",
+      "Proposed destination": "Idolfire / reading guide",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "good sapphic fantasy books",
+      "Cluster": "Sapphic fantasy",
+      "Monthly volume": 20,
+      "KD %": 0.19,
+      "Intent": "I",
+      "Proposed destination": "Idolfire / reading guide",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "queer science fiction",
+      "Cluster": "Queer science fiction",
+      "Monthly volume": 0,
+      "KD %": 0.03,
+      "Intent": "I",
+      "Proposed destination": "Genre positioning only",
+      "Decision": "Research only",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "queer science fiction books",
+      "Cluster": "Queer science fiction",
+      "Monthly volume": 0,
+      "KD %": 0.03,
+      "Intent": "I",
+      "Proposed destination": "Genre positioning only",
+      "Decision": "Research only",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "cosy sci fi",
+      "Cluster": "Cosy sci-fi",
+      "Monthly volume": 20,
+      "KD %": 0.1,
+      "Intent": "I",
+      "Proposed destination": "Floating Hotel / reading guide",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "cosy sci fi books",
+      "Cluster": "Cosy sci-fi",
+      "Monthly volume": 20,
+      "KD %": 0.1,
+      "Intent": "I",
+      "Proposed destination": "Floating Hotel / reading guide",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "cosy sci-fi book",
+      "Cluster": "Cosy sci-fi",
+      "Monthly volume": 0,
+      "KD %": 0.13,
+      "Intent": "I",
+      "Proposed destination": "Floating Hotel / reading guide",
+      "Decision": "Research only",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "fantasy mystery books",
+      "Cluster": "Fantasy mystery",
+      "Monthly volume": 30,
+      "KD %": 0.21,
+      "Intent": "I",
+      "Proposed destination": "Heaven's Graveyard / reading guide",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "best fantasy mystery books",
+      "Cluster": "Fantasy mystery",
+      "Monthly volume": 20,
+      "KD %": 0.18,
+      "Intent": "C",
+      "Proposed destination": "Heaven's Graveyard / reading guide",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "fantasy and mystery books",
+      "Cluster": "Fantasy mystery",
+      "Monthly volume": 20,
+      "KD %": 0.13,
+      "Intent": "I",
+      "Proposed destination": "Heaven's Graveyard / reading guide",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    },
+    {
+      "Keyword": "fantasy books with mystery",
+      "Cluster": "Fantasy mystery",
+      "Monthly volume": 20,
+      "KD %": 0.22,
+      "Intent": "I/C",
+      "Proposed destination": "Heaven's Graveyard / reading guide",
+      "Decision": "Retain",
+      "Source": "Semrush UK screenshot, 28 Nov 2026"
+    }
+  ]
+}
