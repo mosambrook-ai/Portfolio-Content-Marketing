@@ -131,6 +131,7 @@ def render_grace_curtis(root, route, site):
 
     mind_map = strategy_feature("mind-map")
     readers = strategy_feature("personas")
+    comparable_sites = strategy_feature("comparable-author-sites")
     direction = strategy_feature("design")
     evidence = strategy_feature("evidence")
 
@@ -149,7 +150,7 @@ def render_grace_curtis(root, route, site):
         ("profile-mobile", "Current mobile guide showing the Idolfire recommendation", 390, 844),
     ]
     previews = '<div class="project-screenshots">' + "".join(
-        f'<figure><a href="{case_assets}{name}.jpg">'
+        f'<figure id="{name}"><a href="{case_assets}{name}.jpg">'
         f'<img src="{case_assets}{name}.jpg" width="{width}" height="{height}" loading="lazy" alt="{escape(caption)}"></a>'
         f'<figcaption>{escape(caption)}</figcaption></figure>'
         for name, caption, width, height in screenshots
@@ -195,7 +196,8 @@ def render_grace_curtis(root, route, site):
     <li><strong>Title-led</strong> · Frontier, Floating Hotel, Idolfire and Heaven’s Graveyard, qualified with the author’s name where needed. Lead to title sections and verified publisher links.</li>
     <li><strong>Choice-led</strong> · Which Grace Curtis book to read first. Lead to the mood guide.</li>
     <li><strong>Genre-led</strong> · Queer science fiction books, sapphic fantasy books, cosy science fiction and character-driven science fiction. Test fit before building discovery content.</li></ul>
-    <p>These are proposed queries the reading guide can answer. Search demand, prioritisation and guide performance remain hypotheses until search or analytics data is available. For a future Semrush import, retain query, market, date, intent, volume, difficulty, source and proposed destination.</p></details>""")
+    <p>These are proposed queries the reading guide can answer. Search demand, prioritisation and guide performance remain hypotheses until search or analytics data is available. For a future Semrush import, retain query, market, date, intent, volume, difficulty, source and proposed destination.</p></details>
+    {comparable_sites}""")
     case += chapter(4, "creating-the-experience", "Creating the experience", f"""
     <p>I replaced the original text-only mood buttons with four illustrated choices: a campfire for <cite>Idolfire</cite>, a coupe glass for <cite>Floating Hotel</cite>, a trail marker for <cite>Frontier</cite> and a stone arch for <cite>Heaven’s Graveyard</cite>. Each choice opens a recommendation with a short reason to start there. “Browse all four books” goes straight to the gallery.</p>
     {direction}
