@@ -267,7 +267,9 @@ def render_grace_curtis(root, route, site):
     <details><summary>Botanical detail on the live site</summary>{author_detail}</details>
     </section>""")
     case += chapter(5, "beyond-the-profile", "Beyond the profile", f"""
+    {strategy_feature("campaign-film")}
     {campaign}
+    {strategy_feature("campaign-rollout")}
     {interview_campaign}
     <section aria-labelledby="project-status">
     <h3 id="project-status">Project status</h3>
@@ -275,7 +277,7 @@ def render_grace_curtis(root, route, site):
     <dt>Implemented and live</dt><dd>Author hero, illustrated selector, optional second question, four-book gallery, bio and original interview.</dd>
     <dt>Interview material</dt><dd>Grace’s replies were received, edited and published on the author site. The full Q&amp;A is on the author site. Selected answers are reproduced here with permission.</dd>
     <dt>Author review and permissions</dt><dd>A selected games-writing link on the standalone profile awaits Grace’s selection or approval. Grace has approved use of the creative materials on her author profile. Wider promotional use still needs approval. This is an independent portfolio project.</dd>
-    <dt>Proposed promotion</dt><dd>Find Your Next World has four concept illustrations, a six-slide carousel and proposed captions. A World Worth Walking Through adds three illustrated interview cards for portfolio review. The campaign has yet to launch or be measured.</dd>
+    <dt>Proposed promotion</dt><dd>Find Your Next World includes the completed V3 film, four concept illustrations, a six-slide carousel and proposed captions. A World Worth Walking Through adds three illustrated interview cards for portfolio review. The campaign has yet to launch or be measured.</dd>
     <dt>Planned validation</dt><dd>Mobile usability, referral performance and search visibility are still to be measured.</dd></dl>
     </section>
     <div class="features">{search_audit}

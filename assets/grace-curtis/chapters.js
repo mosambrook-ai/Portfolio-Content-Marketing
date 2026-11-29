@@ -118,3 +118,46 @@ if (carousel) {
   selectSlide(0);
   controls.hidden = false;
 }
+
+const campaignFilm = document.querySelector('.campaign-film video');
+if (campaignFilm) {
+  const chapter = campaignFilm.closest('details.chapter');
+  const storyboard = chapter.querySelectorAll('[data-seek]');
+  let selectedTime;
+  campaignFilm.addEventListener('loadedmetadata', () => {
+    if (selectedTime !== undefined) campaignFilm.currentTime = selectedTime;
+  });
+  chapter.addEventListener('toggle', () => {
+    if (!chapter.open) campaignFilm.pause();
+  });
+  storyboard.forEach(button => {
+    button.addEventListener('click', () => {
+      selectedTime = Number(button.dataset.seek);
+      if (campaignFilm.readyState >= HTMLMediaElement.HAVE_METADATA) {
+        campaignFilm.currentTime = selectedTime;
+      } else {
+        campaignFilm.preload = 'metadata';
+      }
+      storyboard.forEach(scene => scene.setAttribute('aria-pressed', String(scene === button)));
+    });
+  });
+}
+
+const calendar = document.getElementById('campaign-calendar');
+if (calendar) {
+  const filters = calendar.querySelector('.calendar-filters');
+  const rows = calendar.querySelectorAll('[data-stage]');
+  filters.hidden = false;
+  filters.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      const stage = button.dataset.calendarFilter;
+      let visible = 0;
+      rows.forEach(row => {
+        row.hidden = stage !== 'All' && row.dataset.stage !== stage;
+        if (!row.hidden) visible++;
+      });
+      filters.querySelectorAll('button').forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+      calendar.querySelector('.calendar-status').textContent = `${visible} of ${rows.length} days shown.`;
+    });
+  });
+}
