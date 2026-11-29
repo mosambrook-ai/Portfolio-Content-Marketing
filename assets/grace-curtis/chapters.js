@@ -62,3 +62,59 @@ for (const feature of document.querySelectorAll('.grace-strategy [data-switcher]
 document.querySelector('a[href="#mind-map-evidence"]')?.addEventListener('click', () => {
   document.getElementById('development-evidence').open = true;
 });
+
+const carousel = document.querySelector('[data-campaign-carousel]');
+if (carousel) {
+  const slides = Array.from(carousel.querySelectorAll('.campaign-slide'));
+  const controls = carousel.querySelector('.campaign-controls');
+  const counter = carousel.querySelector('.campaign-counter');
+  const frames = carousel.querySelector('.campaign-frames');
+  let selected = 0;
+  let touchStart;
+  let swipedAt = -Infinity;
+
+  function selectSlide(index) {
+    selected = (index + slides.length) % slides.length;
+    slides.forEach((slide, position) => {
+      slide.hidden = position !== selected;
+    });
+    counter.textContent = `${selected + 1} / ${slides.length}`;
+  }
+
+  controls.querySelectorAll('[data-slide-step]').forEach(button => {
+    button.addEventListener('click', () => selectSlide(selected + Number(button.dataset.slideStep)));
+  });
+
+  carousel.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const slideLinkFocused = frames.contains(document.activeElement);
+    if (event.key === 'Home') selectSlide(0);
+    if (event.key === 'End') selectSlide(slides.length - 1);
+    if (event.key === 'ArrowLeft') selectSlide(selected - 1);
+    if (event.key === 'ArrowRight') selectSlide(selected + 1);
+    if (slideLinkFocused) slides[selected].querySelector('a').focus({preventScroll: true});
+  });
+
+  frames.addEventListener('touchstart', event => {
+    touchStart = event.touches.length === 1 ? event.touches[0] : undefined;
+  }, {passive: true});
+  frames.addEventListener('touchcancel', () => { touchStart = undefined; });
+  frames.addEventListener('touchend', event => {
+    if (!touchStart) return;
+    const finish = Array.from(event.changedTouches).find(touch => touch.identifier === touchStart.identifier);
+    if (!finish) return;
+    const dx = finish.clientX - touchStart.clientX;
+    const dy = finish.clientY - touchStart.clientY;
+    touchStart = undefined;
+    if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy) * 1.25) return;
+    swipedAt = performance.now();
+    selectSlide(selected + (dx < 0 ? 1 : -1));
+  }, {passive: true});
+  frames.addEventListener('click', event => {
+    if (event.detail && performance.now() - swipedAt < 400) event.preventDefault();
+  });
+
+  selectSlide(0);
+  controls.hidden = false;
+}
