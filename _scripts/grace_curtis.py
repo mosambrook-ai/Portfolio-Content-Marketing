@@ -248,7 +248,7 @@ def render_grace_curtis(root, route, site):
     <dl class="project-status">
     <dt>Implemented and live</dt><dd>Author hero, illustrated selector, optional second question, four-book gallery, bio and original interview.</dd>
     <dt>Interview material</dt><dd>Grace’s replies were received, edited and published on the author site. The full Q&amp;A is on the author site. Selected answers are reproduced here with permission.</dd>
-    <dt>Author review and permissions</dt><dd>A selected games-writing link on the standalone profile awaits Grace’s selection or approval. Reuse of interview excerpts in promotion also needs approval. This is an independent portfolio project.</dd>
+    <dt>Author review and permissions</dt><dd>A selected games-writing link on the standalone profile awaits Grace’s selection or approval. Grace has approved use of the creative materials on her author profile. Wider promotional use still needs approval. This is an independent portfolio project.</dd>
     <dt>Proposed promotion</dt><dd>Find Your Next World has four concept illustrations, a six-slide carousel and proposed captions. A World Worth Walking Through adds three illustrated interview cards for portfolio review. The campaign has yet to launch or be measured.</dd>
     <dt>Planned validation</dt><dd>Mobile usability, referral performance and search visibility are still to be measured.</dd></dl>
     </section>
