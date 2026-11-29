@@ -781,3 +781,43 @@ img.image-unavailable{background-color:var(--paper);border:1px solid var(--rule)
 
 .row .project-skills{margin-top:.65rem}
 .row .project-action{margin-top:.8rem;color:var(--ox);text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+
+/* Grace Curtis Work preview */
+.row.grace-work-preview { gap: .85rem clamp(1rem,2.8vw,2.4rem); padding-block: clamp(1.25rem,3vw,2rem); }
+.grace-work-preview .grace-work-subtitle { font: italic 1.2rem/1.25 var(--serif, Georgia), serif; margin-top: .5rem; }
+.grace-work-preview .grace-work-status { margin-top: .75rem; font-weight: 600; }
+.row.grace-work-preview .grace-work-art {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  min-width: 0;
+  aspect-ratio: 1.57;
+  background: radial-gradient(ellipse at 54% 52%, #3438545e, #191c32 84%), url("grace-curtis/contours.svg") center / cover #191c32;
+  border: 1px solid #8f7356;
+  overflow: hidden;
+  transform: none;
+}
+.grace-work-art::before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  pointer-events: none;
+  border: 1px dotted #c29a6d95;
+  transform: rotate(-14deg);
+  border-radius: 49%;
+}
+.row .grace-work-art img {
+  position: absolute;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border: 1px solid #c29a6d;
+}
+.row .grace-work-art .grace-work-plate { width: 24%; }
+.grace-work-plate--frontier { left: 9%; top: 13%; transform: rotate(-10deg); }
+.grace-work-plate--idolfire { right: 8%; bottom: 10%; transform: rotate(9deg); }
+.row .grace-work-art .grace-work-desktop { width: 72%; left: 9%; top: 29%; border-width: 2px; border-radius: 2%; }
+.row .grace-work-art .grace-work-mobile { width: 20%; right: 12%; top: 25%; border-width: 2px; border-radius: 5%; }
+@media (min-width: 48rem) {
+  .row.grace-work-preview { grid-template-columns: auto minmax(0,.8fr) minmax(0,1fr); grid-template-areas: "n t p"; }
+}

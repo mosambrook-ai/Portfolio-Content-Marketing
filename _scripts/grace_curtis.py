@@ -31,11 +31,6 @@ def page(title, desc, prefix, nav, content, script, metadata):
 """
 
 
-def hero(label, title, content, prefix):
-    return f"""<header class="masthead"><div><p class="kicker">{label}</p>
-<h1>{title}</h1>{content}</div><img class="masthead-image" src="{prefix}moorland.webp" width="1536" height="1024" fetchpriority="high" decoding="async" alt="A stone wall crossing moorland at dusk beneath a blue and amber sky"></header>"""
-
-
 def book_article(book, prefix):
     title = escape(book["title"])
     cover = book["cover"]
@@ -177,10 +172,41 @@ def render_grace_curtis(root, route, site):
     metadata = (f'<link rel="canonical" href="{site}{route}">'
                 f'<meta property="og:url" content="{site}{route}">'
                 f'<meta property="og:image" content="{live_profile}images/grace-curtis-share.jpg">')
-    case = hero("Project 02 / Author marketing / Independent concept", "Worlds worth getting lost in.",
-                '<p class="lead">An author discovery experience for Grace Curtis.</p>'
-                '<p>An independent concept by Mollie Sambrook covering audience research, editorial copywriting, visual identity and interactive book discovery.</p>'
-                f'<a class="action" href="{live_profile}">Visit the live author site</a>', case_assets)
+    worlds = (
+        ("frontier", "Frontier", "A lone traveller above copper plains at sunset"),
+        ("floating-hotel", "Floating Hotel", "A warmly lit hotel drifting among stars"),
+        ("idolfire", "Idolfire", "Two travellers approaching moonlit ruins"),
+        ("heavens-graveyard", "Heaven’s Graveyard", "A lantern lighting an arch into a buried city"),
+    )
+    plates = "".join(
+        f'<figure class="atlas-plate atlas-plate--{slug}"><img src="{case_assets}atlas/{slug}.webp" '
+        f'width="360" height="450" decoding="async" alt="{description}">'
+        f'<figcaption>{title}</figcaption></figure>'
+        for slug, title, description in worlds
+    )
+    case = f"""
+    <header class="atlas-hero">
+      <div class="atlas-intro">
+        <div class="atlas-copy">
+          <p class="kicker">Project 02 / Author marketing</p>
+          <p class="atlas-author">Grace Curtis</p>
+          <h1><span>Worlds worth</span> <span>getting lost in.</span></h1>
+          <p class="lead">An author discovery experience bringing together literary storytelling, audience research and creative strategy.</p>
+          <p class="atlas-description">From an original author interview to an interactive reading guide and an illustrated promotional campaign, this project explores how readers discover the person behind the books and the worlds within them.</p>
+          <div class="atlas-actions">
+            <a class="action" href="{live_profile}">Visit the live author site</a>
+            <a href="#chapters">Explore the case study</a>
+          </div>
+        </div>
+        <div class="atlas-plates">{plates}</div>
+      </div>
+      <ul class="atlas-deliverables" aria-label="Project deliverables" role="list">
+        <li><span>04</span> Illustrated book worlds</li>
+        <li><span>01</span> Original author interview</li>
+        <li><span>01</span> Interactive reading guide</li>
+        <li><span>02</span> Proposed campaign series</li>
+      </ul>
+    </header>"""
     case += '<section class="editorial" id="chapters"><h2>Case study</h2>'
     case += '<ul class="case-jump-links"><li><a href="#creating-the-experience">Live experience and development</a></li><li><a href="#in-conversation-with-grace-curtis">Original interview</a></li><li><a href="#find-your-next-world">Campaign proposal</a></li><li><a href="#project-status">Project status</a></li></ul>'
     case += chapter(1, "finding-the-story", "Finding the story", f"""

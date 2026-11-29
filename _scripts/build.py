@@ -110,6 +110,29 @@ def target(entry, kind):
 
 def project_row(entry, number, home):
     attrs = "" if home else ' data-view-heading="2"'
+    if not home and entry.get("layout") == "grace-curtis":
+        return (
+            f'<a class="row grace-work-preview" href="{target(entry, "work")}">'
+            f'<span class="no m">No. {number}</span>'
+            f'<span class="tx"><h3 class="project-title"{attrs}>{escape(entry["title"])}</h3>'
+            '<span class="grace-work-subtitle">Worlds worth getting lost in.</span>'
+            '<span class="ln">An illustrated author discovery experience bringing together editorial storytelling, '
+            'audience research and creative strategy to help readers find their next Grace Curtis novel.</span>'
+            '<span class="m grace-work-status">Independent project · Live author profile</span>'
+            '<span class="m">November 2026</span>'
+            '<span class="m project-skills">Author marketing · Editorial copywriting · Audience research · '
+            'Creative direction · SEO · Interactive UX</span>'
+            '<span class="project-action">Read the case study →</span></span>'
+            '<span class="pw grace-work-art" aria-hidden="true">'
+            '<img class="grace-work-plate grace-work-plate--frontier" src="assets/grace-curtis/atlas/frontier.webp" '
+            'width="360" height="450" loading="lazy" decoding="async" alt="">'
+            '<img class="grace-work-plate grace-work-plate--idolfire" src="assets/grace-curtis/atlas/idolfire.webp" '
+            'width="360" height="450" loading="lazy" decoding="async" alt="">'
+            '<img class="grace-work-desktop" src="assets/grace-curtis/atlas/author-desktop.webp" '
+            'width="840" height="381" loading="lazy" decoding="async" alt="">'
+            '<img class="grace-work-mobile" src="assets/grace-curtis/atlas/author-mobile.webp" '
+            'width="300" height="562" loading="lazy" decoding="async" alt=""></span></a>'
+        )
     meta = escape(entry["category"] + ", " + entry["timeframe"])
     skills = " · ".join(entry["skills"])
     return (

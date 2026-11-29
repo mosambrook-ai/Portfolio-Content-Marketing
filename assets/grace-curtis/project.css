@@ -387,3 +387,110 @@ li+li{margin-top:.3rem}
 @media (max-width: 35rem) {
   .interview-cards { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Grace Curtis case-study opening */
+.atlas-hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(2.4rem,5vw,4.4rem) 0;
+  background: linear-gradient(#191c328f,#191c328f), url("contours.svg") right center / min(75%,43rem) auto no-repeat;
+}
+.atlas-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 78% 43%, #303552ae, transparent 47%);
+}
+.atlas-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(1.5rem,4vw,4rem);
+  align-items: center;
+  padding-block-end: clamp(2rem,4vw,3.4rem);
+}
+.atlas-copy { min-width: 0; }
+.atlas-author {
+  color: var(--lavender);
+  font: 500 clamp(1.5rem,3vw,2.3rem)/1.1 var(--serif);
+  margin-block: 1rem .65rem;
+}
+.atlas-copy h1 {
+  font-size: clamp(2.65rem,5.1vw,4.85rem);
+  line-height: 1.025;
+  letter-spacing: -.045em;
+  text-wrap: initial;
+}
+.atlas-copy h1 span { display: block; }
+.atlas-copy .lead { margin-top: 1.05rem; }
+.atlas-description { color: var(--lavender); max-width: 52ch; }
+.atlas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.15rem;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+.atlas-actions a { font-weight: 600; }
+.atlas-plates {
+  --plate-width: clamp(7.5rem,12.6vw,10.3rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,var(--plate-width)));
+  align-items: start;
+  justify-content: center;
+  gap: .65rem 1.3rem;
+  padding: .35rem .7rem 1.1rem;
+}
+.atlas-plates::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 9% 13%;
+  transform: rotate(-24deg);
+  border: 2px dotted #c29a6d83;
+  border-radius: 48%;
+}
+.atlas-plate {
+  --plate-border: var(--brass);
+  padding: .32rem;
+  background: #22263d;
+  border: 1px solid var(--plate-border);
+}
+.atlas-plate--frontier { --plate-border: #ce956d; transform: rotate(-5deg); }
+.atlas-plate--floating-hotel { transform: translateY(.95rem) rotate(5deg); }
+.atlas-plate--idolfire { --plate-border: #c39ab8; transform: rotate(-3deg); }
+.atlas-plate--heavens-graveyard { --plate-border: #86b5ad; transform: translateY(.65rem) rotate(4deg); }
+.atlas-plate img { border: 0; }
+.atlas-plate figcaption { margin: .27rem 0 .1rem; color: var(--moonlight); text-align: center; font-size: .78rem; }
+.atlas-deliverables {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  align-items: stretch;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid #c29a6d77;
+  background: #272d49;
+  box-shadow: 0 0 0 100vmax #272d49;
+  clip-path: inset(0 -100vmax);
+}
+.atlas-deliverables li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+  padding: .9rem clamp(.35rem,1.4vw,1rem);
+  font-size: .9rem;
+}
+.atlas-deliverables li + li { border-left: 1px solid #c29a6d45; }
+.atlas-deliverables span { color: var(--brass); font: 500 1.5rem/1 var(--serif); }
+@media (max-width: 47rem) {
+  .atlas-intro { grid-template-columns: minmax(0,1fr); }
+  .atlas-plates { --plate-width: min(42%,10rem); }
+  .atlas-plate { transform: none; }
+  .atlas-deliverables { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .atlas-deliverables li:nth-child(3) { border-left: 0; }
+  .atlas-deliverables li:nth-child(n+3) { border-top: 1px solid #c29a6d45; }
+}
