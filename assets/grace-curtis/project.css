@@ -349,3 +349,41 @@ li+li{margin-top:.3rem}
 @media (max-width: 36rem) {
   .campaign-brief, .campaign-gallery { grid-template-columns: 1fr; }
 }
+
+.interview-campaign {
+  margin-block: 2.5rem;
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--brass);
+}
+.interview-campaign h3 { font-size: clamp(2rem, 4vw, 3.4rem); }
+.interview-campaign .campaign-tagline { font: italic 1.25rem/1.35 var(--serif); }
+.interview-campaign h4 { font: 500 1.35rem/1.2 var(--serif); margin-block: 1.4rem .75rem; }
+.interview-campaign h5 { margin-bottom: .35rem; }
+.interview-cards, .interview-process {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.interview-cards article { min-width: 0; overflow-wrap: anywhere; }
+.interview-cards details, .interview-series-detail { border-bottom: 1px solid var(--rule); }
+.interview-card-art { display: block; }
+.interview-card-art img { display: block; width: 100%; height: auto; margin-bottom: .4rem; }
+.interview-cards blockquote { margin: .5rem 0; padding-left: .85rem; border-left: 1px solid var(--brass); }
+.interview-process {
+  padding: 0;
+  list-style: none;
+  counter-reset: interview-step;
+}
+.interview-process li {
+  padding: .65rem;
+  border-top: 1px solid var(--brass);
+  background: var(--twilight);
+  counter-increment: interview-step;
+}
+.interview-process li::before { content: counter(interview-step, decimal-leading-zero) " "; color: var(--brass); }
+@media (max-width: 50rem) {
+  .interview-cards, .interview-process { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 35rem) {
+  .interview-cards { grid-template-columns: minmax(0, 1fr); }
+}
