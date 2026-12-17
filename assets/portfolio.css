@@ -842,3 +842,16 @@ img.image-unavailable{background-color:var(--paper);border:1px solid var(--rule)
 @media(min-width:58rem){.assessment-evidence .assessment-journey .assessment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .assessment-evidence h4.case-subtitle{margin:1.65rem 0 .35rem}
 .assessment-evidence h4.case-subtitle+p{margin-top:0}
+
+.assessment-usability table{min-width:0}
+.assessment-usability tbody th{width:32%}
+.assessment-usability tbody td:last-child{width:26%}
+.assessment-usability .assessment-result{color:var(--wine);font-weight:700}
+.assessment-usability .assessment-result--recommended{background:var(--sheet)}
+.assessment-refinements>div+div{margin-top:.8rem}
+.assessment-refinements dt{font-weight:700}
+.assessment-refinements dd{margin:.15rem 0 0}
+@media(max-width:40rem){
+  .assessment-usability table{table-layout:fixed;font-size:.8rem}
+  .assessment-usability :is(th,td){padding:.35rem;overflow-wrap:anywhere}
+}
