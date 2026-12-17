@@ -324,6 +324,7 @@ def project_case(entry):
         for marker, template in (
             ("CREATIVE_SHOWCASE", "creative-showcase"),
             ("STOREFRONT_EVIDENCE", "storefront-evidence"),
+            ("INTERACTIVE_MEDIA_EVIDENCE", "interactive-media-evidence"),
             ("NEWSLETTER_EVIDENCE", "newsletter-evidence"),
         ):
             if "{{" + marker + "}}" not in content:

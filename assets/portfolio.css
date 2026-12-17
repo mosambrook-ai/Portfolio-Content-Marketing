@@ -821,3 +821,24 @@ img.image-unavailable{background-color:var(--paper);border:1px solid var(--rule)
 @media (min-width: 48rem) {
   .row.grace-work-preview { grid-template-columns: auto minmax(0,.8fr) minmax(0,1fr); grid-template-areas: "n t p"; }
 }
+
+.assessment-evidence .assessment-links{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;list-style:none;padding:0}
+.assessment-evidence .assessment-grid{display:grid;gap:1rem;margin:1rem 0}
+.assessment-evidence .assessment-grid>*{min-width:0;margin:0}
+.assessment-journey section{background:var(--sheet);border:1px solid var(--line);padding:.85rem 1rem}
+.assessment-journey h5{margin:0;font-size:1rem}
+.assessment-journey ol{padding-inline-start:1.25rem}
+.assessment-evidence figure img{max-width:100%;height:auto}
+.assessment-evidence figure a{display:block;width:fit-content;max-width:100%}
+.assessment-evidence .assessment-phone img{max-height:32rem;width:auto}
+.assessment-table{overflow-x:auto;max-width:100%;margin-block:1rem}
+.assessment-table table{width:100%;min-width:38rem;border-collapse:collapse;font-size:.9rem}
+.assessment-table caption{text-align:left;font-weight:bold;margin-bottom:.5rem}
+.assessment-table :is(th,td){border-bottom:1px solid var(--line);text-align:left;padding:.55rem;vertical-align:top}
+.assessment-table thead{background:var(--sheet)}
+.assessment-film video{display:block;width:min(100%,19rem);height:auto;aspect-ratio:9/16;background:var(--ink)}
+.assessment-evidence :is(a,summary,.assessment-table):focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+@media(min-width:42rem){.assessment-evidence .assessment-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:58rem){.assessment-evidence .assessment-journey .assessment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.assessment-evidence h4.case-subtitle{margin:1.65rem 0 .35rem}
+.assessment-evidence h4.case-subtitle+p{margin-top:0}
